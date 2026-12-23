@@ -11,7 +11,7 @@ This repository holds the marketing site and the Cloudflare Worker that sells an
 - **Licenses.** Stripe calls a webhook when the payment completes. The Worker checks Stripe's signature, creates a license in Keygen or upgrades the visitor's trial license, and emails the key with Resend.
 - **Trials.** A signed-in visitor can start a 14-day trial license. A second request returns the same license.
 - **Account.** The account page lists the visitor's licenses, with a button to copy each key.
-- **Renewal reminders.** A daily cron job finds licenses that expire soon and sends an email 30, 14 and 7 days before expiry. A KV namespace records what was sent, so no reminder goes out twice.
+- **Renewal reminders.** A daily cron job finds licenses that expire soon and sends an email 30, 14 and 7 days before expiry. A KV namespace records what was sent, to keep a reminder from going out twice. If the KV read fails, the Worker sends the reminder anyway.
 
 The site copy in `src/content.ts` describes the product itself: wave management, barcode scanning with the phone camera, offline scan queuing and PIN sign-in for workers.
 
