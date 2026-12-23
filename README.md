@@ -84,4 +84,4 @@ The Worker needs five secrets. Set them with `npx wrangler secret put <NAME>`, o
 pnpm run deploy
 ```
 
-This builds the site and runs `wrangler deploy`. The workflow in `.github/workflows/deploy.yml` runs on each push to `main`.
+This builds the site and runs `wrangler deploy`. The workflow in `.github/workflows/deploy.yml` runs on each push to `main`. It currently fails at its install step: it runs `npm ci`, and `package-lock.json` is out of date with `package.json`.
